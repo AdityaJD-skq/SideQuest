@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf8f5;
+    color: #141416;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #faf8f5;
+    color: #141416;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .nb-card {
+    @apply bg-white border-2 border-ink shadow-nb;
+  }
+
+  .nb-card-flat {
+    @apply bg-white border-2 border-ink;
+  }
+
+  .nb-btn {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-ink font-semibold shadow-nb transition-transform duration-100 ease-out select-none;
+  }
+
+  .nb-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 #141416;
+  }
+
+  .nb-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #141416;
+  }
+
+  .nb-btn:disabled {
+    @apply opacity-50 cursor-not-allowed shadow-none;
+  }
+
+  .nb-btn-sm {
+    @apply inline-flex items-center justify-center gap-1.5 border-2 border-ink font-semibold shadow-nb-sm transition-transform duration-100 ease-out select-none;
+  }
+
+  .nb-btn-sm:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #141416;
+  }
+
+  .nb-btn-sm:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0 #141416;
+  }
+
+  .nb-input {
+    @apply w-full bg-white border-2 border-ink px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-cobalt focus:ring-offset-0;
+  }
+}
+
+/* Subtle inline SVG grain texture (2.5% opacity) — zero external requests */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Mascot stamp micro-reaction */
+@keyframes mascot-wiggle {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-10deg) scale(1.08);
+  }
+  55% {
+    transform: rotate(8deg) scale(1.05);
+  }
+  80% {
+    transform: rotate(-4deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.mascot-wiggle {
+  animation: mascot-wiggle 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Toast entrance */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-in {
+  animation: toast-in 0.2s ease-out both;
+}
+
+/* Spotlight pulse for Surprise Me */
+@keyframes spotlight-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.spotlight-pop {
+  animation: spotlight-pop 0.35s ease-out;
+}
+
+/* Hide scrollbars cleanly for horizontal pill bars while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mascot-wiggle,
+  .toast-in,
+  .spotlight-pop {
+    animation: none !important;
+  }
+  .nb-btn,
+  .nb-btn-sm {
+    transition: none !important;
+  }
+}
